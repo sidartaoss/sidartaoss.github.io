@@ -20,29 +20,29 @@
 <p>Acompanhe uma venda, a baixa e o estorno de um título. Veja também a prévia da NF-e com ACBr, a simulação de rejeições fiscais e o suporte com IA. A demonstração usa dados de teste, sem transmissão à SEFAZ.</p>
 <a href="https://sidartaoss.github.io/erp-gestao-empresarial-delphi/">Explorar o ERP ↗</a> &nbsp; <a href="https://assistente-ia-suporte-erp.streamlit.app/">Testar assistente ↗</a></div></section>
 <section id="poc2" aria-labelledby="alertas"><div class="wrap">
-<small>ERP DELPHI v2.11.0 &nbsp; / &nbsp; POC 2 v1.0.0</small>
-<h2 id="alertas">Da rejeição simulada ao e-mail</h2>
-<p>Implementei uma fila de alertas para que o usuário possa concluir a operação no ERP mesmo quando o serviço de notificações falha. O teste usou dados fictícios e enviou e-mails reais, sem transmitir notas à SEFAZ.</p>
+<small>ERP DELPHI v2.11.0 &nbsp; / &nbsp; POC 2 v1.1.0</small>
+<h2 id="alertas">Da rejeição fiscal ao Gmail e ao Telegram</h2>
+<p>Implementei uma fila de alertas para que o usuário possa concluir a operação no ERP mesmo quando o serviço de notificações falha. O teste usou dados fictícios e enviou mensagens reais pelos dois canais, sem transmitir notas à SEFAZ.</p>
 <ol aria-label="Arquitetura da integração">
 <li><b>Firebird</b>Grava a simulação e o evento juntos.</li>
 <li><b>Worker Delphi</b>Lê a fila e envia JSON por HTTP em segundo plano.</li>
-<li><b>n8n</b>Autentica a chamada e identifica eventos repetidos.</li>
-<li><b>Gmail API</b>Usa OAuth 2.0 e envia a orientação com um link para o assistente.</li>
+<li><b>n8n</b>Autentica a chamada e verifica o ID por canal.</li>
+<li><b>Gmail e Telegram</b>Após o Gmail confirmar, o n8n envia o alerta pelo bot.</li>
 </ol>
 <h3>Homologação · 29/12/2026</h3>
-<p><strong>3 alertas recebidos · 3 reenvios sequenciais · 0 e-mails duplicados</strong><br>O identificador de cada evento coincidiu no Firebird, no n8n e no Gmail.</p>
+<p><strong>3 eventos · 3 e-mails · 3 mensagens no Telegram</strong><br>O identificador de cada evento coincidiu no Firebird, no n8n, no Gmail e no Telegram.</p>
 <table><thead><tr><th>Rejeição simulada</th><th>Tentativas</th><th>Tempo</th></tr></thead>
-<tbody><tr><td>203 · Emitente não habilitado</td><td>1</td><td>1,166 s</td></tr>
-<tr><td>204 · Duplicidade de NF-e</td><td>2</td><td>40,551 s</td></tr>
-<tr><td>539 · Duplicidade com chave diferente</td><td>1</td><td>1,220 s</td></tr></tbody></table>
-<p class="nota">Tempo entre criação e confirmação no Firebird. No caso 204, o webhook recusou uma chave inválida (HTTP 403). A fila preservou o evento e agendou nova tentativa para 30 segundos depois. O tempo inclui a espera e o reinício do ERP com a chave correta.</p>
+<tbody><tr><td>203 · Emitente não habilitado</td><td>1</td><td>9,571 s</td></tr>
+<tr><td>204 · Duplicidade de NF-e</td><td>3</td><td>278,409 s</td></tr>
+<tr><td>539 · Duplicidade com chave diferente</td><td>1</td><td>3,572 s</td></tr></tbody></table>
+<p class="nota">O tempo vai da criação à confirmação no Firebird. Na rejeição 204, inclui a pausa para desbloquear o bot. Na terceira tentativa, o alerta chegou ao Telegram sem repetir o e-mail. O n8n também reconheceu os reenvios de controle de 203 e 204.</p>
 
-<div class="refs"><a href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n/blob/v1.0.0/HOMOLOGACAO-GMAIL.md">Relatório de homologação ↗</a><a href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n/releases/tag/v1.0.0">PoC 2 v1.0.0 ↗</a><a href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi/releases/tag/v2.11.0">ERP v2.11.0 · Código-fonte ↗</a></div>
+<div class="refs"><a href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n/blob/v1.1.0/HOMOLOGACAO-MULTICANAL.md">Relatório de homologação ↗</a><a href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n/releases/tag/v1.1.0">PoC 2 v1.1.0 ↗</a><a href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi/releases/tag/v2.11.0">ERP v2.11.0 · Código-fonte ↗</a></div>
 </div></section>
 <section class="work" id="projetos"><div class="wrap"><small>Portfólio técnico</small><h2>Projetos selecionados</h2>
-<div class="grid"><a class="card" href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi"><strong>Delphi 13 · Firebird · DUnitX</strong><h3>ERP Empresarial</h3><p>Cadastros, pedidos e títulos integrados. A v2.11.0 integra alertas fiscais por e-mail à demonstração com Firebird Embedded.</p><span>Ver no GitHub ↗</span></a>
+<div class="grid"><a class="card" href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi"><strong>Delphi 13 · Firebird · DUnitX</strong><h3>ERP Empresarial</h3><p>Cadastros, pedidos e títulos integrados. A v2.11.0 integra alertas fiscais por Gmail e Telegram à demonstração com Firebird Embedded.</p><span>Ver no GitHub ↗</span></a>
 <a class="card" href="https://github.com/sidartaoss/assistente-ia-suporte-erp"><strong>Python · ChromaDB · Streamlit</strong><h3>Assistente de suporte</h3><p>A versão 1.1.1 recupera trechos do guia do ERP com RAG e apresenta as fontes usadas na resposta.</p><span>Ver no GitHub ↗</span></a>
-<a class="card" href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n"><strong>Firebird · HTTP · n8n</strong><h3>Alertas fiscais</h3><p>Na PoC 2 v1.0.0, o worker retomou um envio após falha de autenticação. O n8n reconheceu os três reenvios e evitou mensagens duplicadas.</p><span>Ver no GitHub ↗</span></a>
+<a class="card" href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n"><strong>Firebird · HTTP · n8n</strong><h3>Alertas fiscais</h3><p>Na PoC 2 v1.1.0, o Telegram voltou a receber alertas após o desbloqueio do bot. O Gmail manteve uma única mensagem para o evento.</p><span>Ver no GitHub ↗</span></a>
 <a class="card" href="https://github.com/sidartaoss/spring-ai-savings-planner"><strong>Java · Spring Boot · Spring AI</strong><h3>Planejamento de poupança</h3><p>Uma API transforma a resposta de um modelo de IA em um plano de poupança com campos tipados.</p><span>Ver no GitHub ↗</span></a>
 <a class="card" href="https://github.com/sidartaoss/brisashop"><strong>DDD · Microsserviços</strong><h3>BrisaShop</h3><p>Estudo de comércio eletrônico que relaciona decisões de arquitetura ao fluxo de compra, da sacola à criação do pedido.</p><span>Ver no GitHub ↗</span></a>
 <a class="card" href="https://github.com/sidartaoss/brisasensors"><strong>IoT · MQTT · Séries temporais</strong><h3>BrisaSensors</h3><p>Projeto de monitoramento da qualidade do ar com gestão de dispositivos, ingestão de leituras e alertas de CO₂.</p><span>Ver no GitHub ↗</span></a></div><a href="https://github.com/sidartaoss?tab=repositories">Todos os repositórios ↗</a></div></section>
