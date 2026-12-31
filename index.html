@@ -23,6 +23,10 @@
 <small>ERP DELPHI v2.11.0 &nbsp; / &nbsp; POC 2 v1.1.0</small>
 <h2 id="alertas">Da rejeição fiscal ao Gmail e ao Telegram</h2>
 <p>Implementei uma fila de alertas para que o usuário possa concluir a operação no ERP mesmo quando o serviço de notificações falha. O teste usou dados fictícios e enviou mensagens reais pelos dois canais, sem transmitir notas à SEFAZ.</p>
+<figure style="max-width:960px;margin:2rem auto">
+<video controls playsinline preload="none" poster="poc2-v110.jpg" aria-label="Pedido 2 e rejeição 539 no ERP Delphi, Gmail e Telegram" style="width:100%;display:block;aspect-ratio:16/9;border-radius:12px"><source src="poc2-v110.mp4" type="video/mp4"></video>
+<figcaption style="margin-top:.7rem">Vídeo · 1 min 30 s · Narração e legendas em português · <a style="color:#62efdc" href="poc2-v110.mp4">Abrir vídeo em Full HD ↗</a></figcaption>
+</figure>
 <ol aria-label="Arquitetura da integração">
 <li><b>Firebird</b>Grava a simulação e o evento juntos.</li>
 <li><b>Worker Delphi</b>Lê a fila e envia JSON por HTTP em segundo plano.</li>
