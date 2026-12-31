@@ -2,14 +2,14 @@
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidarta Silva | Desenvolvimento de Sistemas</title>
 <meta name="description" content="Portfólio de Sidarta Silva. Conheça o ERP Delphi, o assistente com IA e projetos de integração, Java e arquitetura de software.">
-<link rel="stylesheet" href="site.css?v=2112">
+<link rel="stylesheet" href="site.css?v=3100">
 <header><nav><a class="brand" href="./"><b>SS</b> Sidarta Silva</a><a href="#erp">Demonstração</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a class="contact" href="#contato">Contato ↗</a></nav></header>
 <main>
 <section class="hero"><div class="wrap split"><div>
 <small>Sidarta Silva • Desenvolvimento de sistemas</small>
 <h1>Sistemas de gestão<br>e <em>IA aplicada.</em></h1>
 <p>Desenvolvo soluções em Delphi, Java e Python. No meu ERP, conectei a rotina de vendas ao financeiro e criei um assistente que consulta a documentação para orientar o usuário.</p>
-<a class="button" href="#erp">▶ &nbsp; Assistir ao ERP</a> <a class="more" href="#poc2">Alertas fiscais ↓</a>
+<a class="button" href="#erp">▶ &nbsp; Assistir ao ERP</a> <a class="more" href="#poc2">Alertas fiscais ↓</a> <a class="more" href="#poc3">Pedidos no Telegram ↓</a>
 </div>
 <a class="art" href="#erp" aria-label="Ir à demonstração do ERP Delphi">
 <div class="window"><div class="bar">● ● ● <span>ERP Empresarial &nbsp; / &nbsp; Comercial</span></div><img src="pedido.png" alt="Tela real de pedido de venda do ERP Delphi"></div>
@@ -21,6 +21,30 @@
 </div>
 <video controls playsinline preload="none" poster="poster.jpg" aria-label="Demonstração do ERP e do assistente"><source src="demo.mp4" type="video/mp4"><track default kind="captions" srclang="pt" label="Português" src="demo.vtt"></video>
 <div class="demo-links"><a href="demo.mp4">Abrir vídeo ↗</a> <a href="https://sidartaoss.github.io/erp-gestao-empresarial-delphi/">Explorar o ERP ↗</a> <a href="https://assistente-ia-suporte-erp.streamlit.app/">Testar assistente ↗</a></div></section>
+<section id="poc3" aria-labelledby="pedidos"><div class="wrap">
+<small>ERP DELPHI v2.11.0 &nbsp; / &nbsp; POC 3 v1.0.0</small>
+<h2 id="pedidos">Consulta de pedidos pelo Telegram</h2>
+<p>O cliente envia <strong>/pedido 125</strong> em uma conversa privada e recebe a data de emissão, a situação e o total. Integrei o bot ao ERP Delphi para que cada pessoa consulte apenas os pedidos do cliente vinculado à sua conta.</p>
+<figure style="max-width:960px;margin:2rem auto">
+<video controls playsinline preload="none" poster="poc3-v100.jpg" aria-label="Consulta no Telegram, controle de acesso e recuperação após falha" style="aspect-ratio:16/9"><source src="poc3-v100.mp4" type="video/mp4"></video>
+<figcaption style="margin-top:.7rem">Vídeo · 1 min 30 s · Narração e legendas em português · <a style="color:#62efdc" href="poc3-v100.mp4">Abrir vídeo em Full HD ↗</a></figcaption>
+</figure>
+<ol aria-label="Etapas da consulta">
+<li><b>Telegram</b>O cliente envia o número do pedido ao bot.</li>
+<li><b>n8n</b>Valida o comando e identifica o remetente da conversa privada.</li>
+<li><b>Delphi e Horse</b>A API autentica a chamada e valida os identificadores.</li>
+<li><b>Firebird</b>A consulta exige um vínculo ativo entre o remetente e o cliente do pedido.</li>
+</ol>
+<h3>Homologação · 31/12/2026</h3>
+<p><strong>25 testes automatizados aprovados</strong><br>Também testei o bot no Telegram com pedidos fictícios. Para proteger os dados de outros clientes, o bot dá a mesma resposta para pedidos inexistentes e pedidos de terceiros.</p>
+<table aria-label="Resultados das consultas pelo Telegram"><thead><tr><th>Consulta</th><th>Situação</th><th>Total</th></tr></thead>
+<tbody><tr><td>Pedido 125</td><td>Confirmado</td><td>R$ 1.500,00</td></tr>
+<tr><td>Pedido 127</td><td>Indisponível</td><td>—</td></tr>
+<tr><td>Pedido 128</td><td>Cancelado</td><td>R$ 320,00</td></tr>
+<tr><td>Pedido 129</td><td>Rascunho</td><td>R$ 89,70</td></tr></tbody></table>
+<p class="nota">Durante uma falha simulada no banco, o bot orientou o cliente a tentar mais tarde. Após a recuperação, uma nova consulta ao pedido 125 voltou a mostrar o total correto.</p>
+<div class="refs"><a href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi/blob/poc3-v1.0.0/PoC3/HOMOLOGACAO.md">Relatório de homologação ↗</a><a href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi/releases/tag/poc3-v1.0.0">PoC 3 v1.0.0 ↗</a><a href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi/tree/poc3-v1.0.0/PoC3">Código-fonte ↗</a><a href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi/releases/download/poc3-v1.0.0/PoC3-v1.0.0-fontes.zip">Baixar ZIP ↓</a></div>
+</div></section>
 <section id="poc2" aria-labelledby="alertas"><div class="wrap">
 <small>ERP DELPHI v2.11.0 &nbsp; / &nbsp; POC 2 v1.1.0</small>
 <h2 id="alertas">Da rejeição fiscal ao Gmail e ao Telegram</h2>
@@ -46,7 +70,7 @@
 <div class="refs"><a href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n/blob/v1.1.0/HOMOLOGACAO-MULTICANAL.md">Relatório de homologação ↗</a><a href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n/releases/tag/v1.1.0">PoC 2 v1.1.0 ↗</a><a href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi/releases/tag/v2.11.0">ERP v2.11.0 · Código-fonte ↗</a></div>
 </div></section>
 <section class="work" id="projetos"><div class="wrap"><small>Portfólio técnico</small><h2>Projetos selecionados</h2>
-<div class="grid"><a class="card" href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi"><strong>Delphi 13 · Firebird · DUnitX</strong><h3>ERP Empresarial</h3><p>Cadastros, pedidos e títulos integrados. A v2.11.0 integra alertas fiscais por Gmail e Telegram à demonstração com Firebird Embedded.</p><span>Ver no GitHub ↗</span></a>
+<div class="grid"><a class="card" href="#poc3"><strong>Delphi · Horse · n8n</strong><h3>Pedidos pelo Telegram</h3><p>O cliente consulta o pedido no chat privado. O Firebird verifica o vínculo antes de devolver os dados.</p><span>Assistir à demonstração ↑</span></a><a class="card" href="https://github.com/sidartaoss/erp-gestao-empresarial-delphi"><strong>Delphi 13 · Firebird · DUnitX</strong><h3>ERP Empresarial</h3><p>Cadastros, pedidos e títulos integrados. A v2.11.0 integra alertas fiscais por Gmail e Telegram à demonstração com Firebird Embedded.</p><span>Ver no GitHub ↗</span></a>
 <a class="card" href="https://github.com/sidartaoss/assistente-ia-suporte-erp"><strong>Python · ChromaDB · Streamlit</strong><h3>Assistente de suporte</h3><p>A versão 1.1.1 recupera trechos do guia do ERP com RAG e apresenta as fontes usadas na resposta.</p><span>Ver no GitHub ↗</span></a>
 <a class="card" href="https://github.com/sidartaoss/automacao-rejeicoes-fiscais-n8n"><strong>Firebird · HTTP · n8n</strong><h3>Alertas fiscais</h3><p>Na PoC 2 v1.1.0, o Telegram voltou a receber alertas após o desbloqueio do bot. O Gmail manteve uma única mensagem para o evento.</p><span>Ver no GitHub ↗</span></a>
 <a class="card" href="https://github.com/sidartaoss/spring-ai-savings-planner"><strong>Java · Spring Boot · Spring AI</strong><h3>Planejamento de poupança</h3><p>Uma API transforma a resposta de um modelo de IA em um plano de poupança com campos tipados.</p><span>Ver no GitHub ↗</span></a>
